@@ -1,0 +1,9 @@
+{
+  "name": "KSA Presensi Geofencing",
+  "description": "Sistem PWA Presensi Geofencing dan Selfie Koperasi Karya Sedana Artha",
+  "requestFramePermissions": [
+    "geolocation",
+    "camera"
+  ],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

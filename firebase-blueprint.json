@@ -1,0 +1,784 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil kerja pengguna non-PII untuk sistem presensi & kepegawaian KSA.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "nama": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "enum": ["Admin", "Pengawas", "Pengurus", "Pegawai"]
+        },
+        "nip": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "jabatan": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "jabatanKode": {
+          "type": "string",
+          "maxLength": 40,
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "tglMasuk": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "statusKepegawaian": {
+          "type": "string",
+          "enum": ["tetap", "kontrak", "magang", "pengurus", "pengawas"]
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "lokasiId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "aktif": {
+          "type": "boolean"
+        },
+        "inviteId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "username": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 30,
+          "pattern": "^[a-z0-9._\\-]+$"
+        },
+        "recoveryEmail": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 150,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$"
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 16,
+          "pattern": "^628[0-9]{7,13}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "nama", "role", "nip", "jabatan", "lokasiId", "aktif", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Informasi pribadi (PII) pengguna terisolasi (email dan nomor HP/WA).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 150
+        },
+        "noHp": {
+          "type": "string",
+          "maxLength": 25
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "noHp", "updatedAt"]
+    },
+    "UsernameMapping": {
+      "title": "UsernameMapping",
+      "description": "Indeks keunikan global username pegawai agar tidak terjadi duplikasi saat pembuatan akun oleh Admin.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "createdBy", "createdAt"]
+    },
+    "UserInvite": {
+      "title": "UserInvite",
+      "description": "Pra-pendaftaran akun dan penetapan role/jabatan pegawai oleh Admin berdasarkan email Google.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 150
+        },
+        "nama": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "enum": ["Admin", "Pengawas", "Pengurus", "Pegawai"]
+        },
+        "nip": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "jabatan": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "jabatanKode": {
+          "type": "string",
+          "maxLength": 40,
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "tglMasuk": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "statusKepegawaian": {
+          "type": "string",
+          "enum": ["tetap", "kontrak", "magang", "pengurus", "pengawas"]
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "noHp": {
+          "type": "string",
+          "maxLength": 25
+        },
+        "lokasiId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "aktif": {
+          "type": "boolean"
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "nama", "role", "nip", "jabatan", "noHp", "lokasiId", "aktif", "createdBy", "createdAt", "updatedAt"]
+    },
+    "LokasiKantor": {
+      "title": "LokasiKantor",
+      "description": "Titik koordinat pusat kantor dan radius geofence presensi Koperasi Karya Sedana Artha.",
+      "type": "object",
+      "properties": {
+        "nama": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "alamat": { "type": "string", "maxLength": 250 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "radiusMeter": { "type": "number" },
+        "aktif": { "type": "boolean" },
+        "updatedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nama", "alamat", "lat", "lng", "radiusMeter", "aktif", "updatedBy", "updatedAt"]
+    },
+    "JamKerjaConfig": {
+      "title": "JamKerjaConfig",
+      "description": "Pengaturan jadwal jam masuk, jam pulang, toleransi keterlambatan, dan jadwal operasional per hari Senin-Minggu.",
+      "type": "object",
+      "properties": {
+        "nama": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "jamMasuk": { "type": "string", "maxLength": 10, "pattern": "^[0-2][0-9]:[0-5][0-9]$" },
+        "jamPulang": { "type": "string", "maxLength": 10, "pattern": "^[0-2][0-9]:[0-5][0-9]$" },
+        "toleransiMenit": { "type": "number" },
+        "hariKerja": { "type": "string", "maxLength": 30 },
+        "jadwalHarian": { "type": "object" },
+        "aktif": { "type": "boolean" },
+        "updatedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nama", "jamMasuk", "jamPulang", "toleransiMenit", "hariKerja", "aktif", "updatedBy", "updatedAt"]
+    },
+    "EmployeeScheduleException": {
+      "title": "EmployeeScheduleException",
+      "description": "Jadwal kerja khusus dan pengecualian aturan lembur per pegawai untuk tanggal, rentang tanggal, atau hari tertentu.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nama": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "nip": { "type": "string", "maxLength": 40 },
+        "judul": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "alasan": { "type": "string", "maxLength": 300 },
+        "tipeCakupan": { "type": "string", "enum": ["tanggal_tertentu", "rentang_tanggal", "hari_tertentu"] },
+        "tanggalMulai": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "tanggalSelesai": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "hariKhusus": { "type": "array" },
+        "statusHari": { "type": "string", "enum": ["kerja", "libur"] },
+        "jamMasuk": { "type": "string", "maxLength": 5, "pattern": "^[0-2][0-9]:[0-5][0-9]$" },
+        "jamPulang": { "type": "string", "maxLength": 5, "pattern": "^[0-2][0-9]:[0-5][0-9]$" },
+        "toleransiMenit": { "type": "number" },
+        "lemburDiizinkan": { "type": "boolean" },
+        "jamMulaiLembur": { "type": "string", "maxLength": 5, "pattern": "^[0-2][0-9]:[0-5][0-9]$" },
+        "maksJamLemburHarian": { "type": "number" },
+        "kategoriHariLembur": { "type": "string", "enum": ["auto", "hari_kerja", "hari_libur"] },
+        "tarifLemburKhusus": { "type": "number" },
+        "pengaliLemburKhusus": { "type": "number" },
+        "aktif": { "type": "boolean" },
+        "updatedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "nama", "nip", "judul", "tanggalMulai", "tanggalSelesai", "statusHari", "aktif", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "AbsensiRecord": {
+      "title": "AbsensiRecord",
+      "description": "Catatan presensi masuk atau pulang yang terverifikasi GPS geofence dan waktu server.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nama": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "nip": { "type": "string", "maxLength": 40 },
+        "role": { "type": "string", "enum": ["Pengurus", "Pegawai"] },
+        "dayKey": { "type": "string", "minLength": 8, "maxLength": 8, "pattern": "^[0-9]{8}$" },
+        "timestampServer": { "type": "string", "format": "date-time" },
+        "waktuWita": { "type": "string", "maxLength": 40 },
+        "lokasiId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["masuk", "pulang"] },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "accuracy": { "type": "number" },
+        "jarakMeter": { "type": "number" },
+        "dalamRadius": { "type": "boolean" },
+        "statusKedisiplinan": { "type": "string", "maxLength": 50 },
+        "deviceModel": { "type": "string", "maxLength": 120 },
+        "androidVersion": { "type": "string", "maxLength": 40 },
+        "appVersion": { "type": "string", "maxLength": 30 },
+        "mockDetected": { "type": "boolean" },
+        "devOptions": { "type": "boolean" },
+        "hasPhoto": { "type": "boolean" },
+        "sumber": { "type": "string", "enum": ["selfie", "lupa_absen"] },
+        "lupaAbsenId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "disetujuiOlehUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" }
+      },
+      "required": [
+        "uid", "nama", "nip", "role", "dayKey", "timestampServer", "waktuWita", "lokasiId",
+        "type", "lat", "lng", "accuracy", "jarakMeter", "dalamRadius", "statusKedisiplinan",
+        "deviceModel", "androidVersion", "appVersion", "mockDetected", "devOptions", "hasPhoto"
+      ]
+    },
+    "AbsensiFoto": {
+      "title": "AbsensiFoto",
+      "description": "Thumbnail foto selfie ber-watermark berukuran ringkas terpisah dari koleksi daftar absensi.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["Pengurus", "Pegawai"] },
+        "fotoDataUrl": { "type": "string", "minLength": 20, "maxLength": 32000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "fotoDataUrl", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Log aktivitas sistem presensi & kepegawaian.",
+      "type": "object",
+      "properties": {
+        "aktorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "aktorNama": { "type": "string", "maxLength": 100 },
+        "aksi": { "type": "string", "maxLength": 80 },
+        "target": { "type": "string", "maxLength": 100 },
+        "detail": { "type": "string", "maxLength": 500 },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["aktorUid", "aktorNama", "aksi", "target", "detail", "timestamp"]
+    },
+    "SystemConfigDoc": {
+      "title": "SystemConfigDoc",
+      "description": "Dokumen konfigurasi dinamis sistem kepegawaian (features, jabatan, approval, leavePolicy, payComponents, skTypes).",
+      "type": "object",
+      "properties": {
+        "configId": { "type": "string", "enum": ["features", "jabatan", "approval", "leavePolicy", "payComponents", "skTypes"] },
+        "payloadJson": { "type": "string", "maxLength": 30000 },
+        "updatedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["configId", "payloadJson", "updatedBy", "updatedAt"]
+    },
+    "Holiday": {
+      "title": "Holiday",
+      "description": "Hari libur nasional, cuti bersama, dan hari raya adat Bali untuk perhitungan hari kerja cuti.",
+      "type": "object",
+      "properties": {
+        "tanggal": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "nama": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "jenis": { "type": "string", "enum": ["nasional", "cuti_bersama", "adat_bali"] },
+        "tahun": { "type": "number" },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tanggal", "nama", "jenis", "tahun", "createdBy", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Inbox notifikasi dalam aplikasi per pengguna.",
+      "type": "object",
+      "properties": {
+        "targetUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "judul": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "pesan": { "type": "string", "minLength": 2, "maxLength": 350 },
+        "modul": { "type": "string", "maxLength": 40 },
+        "tautanTab": { "type": "string", "maxLength": 40 },
+        "dibaca": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["targetUid", "judul", "pesan", "modul", "dibaca", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Delegation": {
+      "title": "Delegation",
+      "description": "Pendelegasian wewenang sementara antar slot persetujuan oleh Ketua atau Admin (wajib untuk Mode B).",
+      "type": "object",
+      "properties": {
+        "slot": { "type": "string", "enum": ["KETUA", "SEKRETARIS", "BENDAHARA", "MENGETAHUI"] },
+        "dariUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dariNama": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "dariJabatan": { "type": "string", "maxLength": 40, "pattern": "^[a-z0-9_]+$" },
+        "keUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "keNama": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "keJabatan": { "type": "string", "maxLength": 40, "pattern": "^[a-z0-9_]+$" },
+        "mulai": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "selesai": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "alasan": { "type": "string", "minLength": 3, "maxLength": 250 },
+        "aktif": { "type": "boolean" },
+        "dibuatOlehUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dibuatOlehNama": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slot", "dariUid", "dariNama", "dariJabatan", "keUid", "keNama", "keJabatan", "mulai", "selesai", "alasan", "aktif", "dibuatOlehUid", "dibuatOlehNama", "createdAt", "updatedAt"]
+    },
+    "ApprovalRequest": {
+      "title": "ApprovalRequest",
+      "description": "Dokumen pengajuan dan pelacakan persetujuan generik multi-slot (Cuti, Lupa Absen, Lembur, Slip Gaji).",
+      "type": "object",
+      "properties": {
+        "jenis": { "type": "string", "enum": ["cuti", "lupaAbsen", "lembur", "slipGaji"] },
+        "modulRefId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "judul": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "ringkasan": { "type": "string", "minLength": 3, "maxLength": 400 },
+        "pengajuUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "pengajuNama": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "pengajuJabatan": { "type": "string", "maxLength": 40, "pattern": "^[a-z0-9_]+$" },
+        "status": { "type": "string", "enum": ["menunggu", "disetujui", "ditolak", "dibatalkan"] },
+        "modePengganti": { "type": "string", "enum": ["A", "B"] },
+        "slotNames": { "type": "array" },
+        "requiredSlots": { "type": "array" },
+        "approvedByUids": { "type": "array" },
+        "slotData": { "type": "object" },
+        "lastActionSlot": { "type": "string", "enum": ["KETUA", "SEKRETARIS", "BENDAHARA", "MENGETAHUI"] },
+        "lastActionDelegationId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["jenis", "modulRefId", "judul", "ringkasan", "pengajuUid", "pengajuNama", "pengajuJabatan", "status", "modePengganti", "slotNames", "requiredSlots", "approvedByUids", "slotData", "createdAt", "updatedAt"]
+    },
+    "LeaveType": {
+      "title": "LeaveType",
+      "description": "Jenis cuti atau izin yang tersedia di KSA beserta aturan pemotongan saldo dan lampiran.",
+      "type": "object",
+      "properties": {
+        "kode": { "type": "string", "maxLength": 40, "pattern": "^[a-z0-9_]+$" },
+        "nama": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "jatah": { "type": "number" },
+        "memotongSaldo": { "type": "boolean" },
+        "perluLampiran": { "type": "boolean" },
+        "aktif": { "type": "boolean" },
+        "updatedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["kode", "nama", "jatah", "memotongSaldo", "perluLampiran", "aktif", "updatedBy", "updatedAt"]
+    },
+    "LeaveBalance": {
+      "title": "LeaveBalance",
+      "description": "Saldo cuti tahunan per pegawai per siklus ({uid}_{siklusKey}).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nama": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "siklusKey": { "type": "string", "maxLength": 30, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "hak": { "type": "number" },
+        "bawaan": { "type": "number" },
+        "terpakai": { "type": "number" },
+        "pending": { "type": "number" },
+        "sisa": { "type": "number" },
+        "berlakuMulai": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "berlakuSampai": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "updatedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "nama", "siklusKey", "hak", "bawaan", "terpakai", "pending", "sisa", "berlakuMulai", "berlakuSampai", "updatedBy", "updatedAt"]
+    },
+    "LeaveRequest": {
+      "title": "LeaveRequest",
+      "description": "Pengajuan cuti/izin kerja pegawai atau pengurus yang terhubung dengan engine persetujuan.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nama": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "nip": { "type": "string", "maxLength": 40 },
+        "role": { "type": "string", "enum": ["Pengurus", "Pegawai"] },
+        "jabatanKode": { "type": "string", "maxLength": 40, "pattern": "^[a-z0-9_]+$" },
+        "jenisKode": { "type": "string", "maxLength": 40, "pattern": "^[a-z0-9_]+$" },
+        "jenisNama": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "memotongSaldo": { "type": "boolean" },
+        "tglMulai": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "tglSelesai": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "setengahHari": { "type": "boolean" },
+        "sesiSetengahHari": { "type": "string", "enum": ["pagi", "siang"] },
+        "durasiHari": { "type": "number" },
+        "alasan": { "type": "string", "minLength": 3, "maxLength": 350 },
+        "lampiranUrl": { "type": "string", "maxLength": 300 },
+        "saldoBalanceId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "approvalRequestId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["menunggu", "disetujui", "ditolak", "dibatalkan"] },
+        "catatanPembatalan": { "type": "string", "maxLength": 250 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "nama", "nip", "role", "jabatanKode", "jenisKode", "jenisNama", "memotongSaldo", "tglMulai", "tglSelesai", "setengahHari", "durasiHari", "alasan", "approvalRequestId", "status", "createdAt", "updatedAt"]
+    },
+    "MissedAttendanceRequest": {
+      "title": "MissedAttendanceRequest",
+      "description": "Pengajuan koreksi lupa absen masuk/pulang/keduanya yang diverifikasi Sekretaris melalui engine persetujuan.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nama": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "nip": { "type": "string", "maxLength": 40 },
+        "role": { "type": "string", "enum": ["Pengurus", "Pegawai"] },
+        "jabatanKode": { "type": "string", "maxLength": 40, "pattern": "^[a-z0-9_]+$" },
+        "tanggal": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "dayKey": { "type": "string", "minLength": 8, "maxLength": 8, "pattern": "^[0-9]{8}$" },
+        "jenis": { "type": "string", "enum": ["masuk", "pulang", "keduanya"] },
+        "jamMasukDiajukan": { "type": "string", "maxLength": 5, "pattern": "^[0-2][0-9]:[0-5][0-9]$" },
+        "jamPulangDiajukan": { "type": "string", "maxLength": 5, "pattern": "^[0-2][0-9]:[0-5][0-9]$" },
+        "alasan": { "type": "string", "minLength": 5, "maxLength": 350 },
+        "buktiPendukungUrl": { "type": "string", "maxLength": 300 },
+        "approvalRequestId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["menunggu", "disetujui", "ditolak", "dibatalkan"] },
+        "catatanPembatalan": { "type": "string", "maxLength": 250 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "nama", "nip", "role", "jabatanKode", "tanggal", "dayKey", "jenis", "alasan", "approvalRequestId", "status", "createdAt", "updatedAt"]
+    },
+    "OvertimeRequest": {
+      "title": "OvertimeRequest",
+      "description": "Pengajuan lembur pegawai atau pengurus dengan perhitungan durasi jam, kategori hari, tarif per jam, dan persetujuan Bendahara + Ketua.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nama": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "nip": { "type": "string", "maxLength": 40 },
+        "role": { "type": "string", "enum": ["Pengurus", "Pegawai"] },
+        "jabatanKode": { "type": "string", "maxLength": 40, "pattern": "^[a-z0-9_]+$" },
+        "tanggal": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "periodeBulan": { "type": "string", "maxLength": 7, "pattern": "^[0-9]{4}-[0-9]{2}$" },
+        "jamMulai": { "type": "string", "maxLength": 5, "pattern": "^[0-2][0-9]:[0-5][0-9]$" },
+        "jamSelesai": { "type": "string", "maxLength": 5, "pattern": "^[0-2][0-9]:[0-5][0-9]$" },
+        "durasiJam": { "type": "number" },
+        "kategoriHari": { "type": "string", "enum": ["hari_kerja", "hari_libur"] },
+        "tarifPerJam": { "type": "number" },
+        "estimasiUpah": { "type": "number" },
+        "pekerjaan": { "type": "string", "minLength": 5, "maxLength": 350 },
+        "buktiPendukungUrl": { "type": "string", "maxLength": 300 },
+        "approvalRequestId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["menunggu", "disetujui", "ditolak", "dibatalkan"] },
+        "catatanPembatalan": { "type": "string", "maxLength": 250 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "nama", "nip", "role", "jabatanKode", "tanggal", "periodeBulan", "jamMulai", "jamSelesai", "durasiJam", "kategoriHari", "tarifPerJam", "estimasiUpah", "pekerjaan", "approvalRequestId", "status", "createdAt", "updatedAt"]
+    },
+    "SkDocument": {
+      "title": "SkDocument",
+      "description": "Arsip resmi Surat Keputusan (SK) pegawai, pengurus, dan pengawas beserta kontrol akses sensitif dan konfirmasi baca.",
+      "type": "object",
+      "properties": {
+        "nomorSk": { "type": "string", "minLength": 3, "maxLength": 60 },
+        "judul": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "jenisKode": { "type": "string", "maxLength": 40, "pattern": "^[a-z0-9_]+$" },
+        "jenisNama": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "targetUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetNama": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "targetNip": { "type": "string", "maxLength": 40 },
+        "targetRole": { "type": "string", "enum": ["Admin", "Pengawas", "Pengurus", "Pegawai"] },
+        "targetJabatan": { "type": "string", "maxLength": 80 },
+        "tanggalTerbit": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "tanggalBerlaku": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "tanggalBerakhir": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "sensitif": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["berlaku", "kedaluwarsa", "dicabut"] },
+        "catatanStatus": { "type": "string", "maxLength": 250 },
+        "storageMode": { "type": "string", "enum": ["drive_link", "storage"] },
+        "fileUrl": { "type": "string", "minLength": 10, "maxLength": 400 },
+        "ringkasan": { "type": "string", "maxLength": 400 },
+        "diterbitkanOlehUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "diterbitkanOlehNama": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "dibacaOlehTarget": { "type": "boolean" },
+        "dibacaAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nomorSk", "judul", "jenisKode", "jenisNama", "targetUid", "targetNama", "targetNip", "targetRole", "targetJabatan", "tanggalTerbit", "tanggalBerlaku", "sensitif", "status", "storageMode", "fileUrl", "diterbitkanOlehUid", "diterbitkanOlehNama", "dibacaOlehTarget", "createdAt", "updatedAt"]
+    },
+    "EmployeeSalary": {
+      "title": "EmployeeSalary",
+      "description": "Templat SK gaji pokok, tunjangan/potongan tetap, tanggal efektif, serta aturan lembur dan potongan keterlambatan/mangkir per pegawai.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nama": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "nip": { "type": "string", "maxLength": 40 },
+        "role": { "type": "string", "enum": ["Admin", "Pengawas", "Pengurus", "Pegawai"] },
+        "jabatan": { "type": "string", "maxLength": 80 },
+        "jabatanKode": { "type": "string", "maxLength": 40, "pattern": "^[a-z0-9_]+$" },
+        "gajiPokok": { "type": "number" },
+        "tunjanganTetap": { "type": "array" },
+        "potonganTetap": { "type": "array" },
+        "nomorSkGaji": { "type": "string", "maxLength": 80 },
+        "skDocumentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tanggalEfektif": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "tarifLemburHariKerja": { "type": "number" },
+        "tarifLemburHariLibur": { "type": "number" },
+        "potonganTerlambatPerMenit": { "type": "number" },
+        "potonganMangkirPerHari": { "type": "number" },
+        "catatan": { "type": "string", "maxLength": 250 },
+        "updatedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "nama", "nip", "role", "jabatan", "jabatanKode", "gajiPokok", "tunjanganTetap", "potonganTetap", "updatedBy", "updatedAt"]
+    },
+    "PayrollRun": {
+      "title": "PayrollRun",
+      "description": "Batch penggajian bulanan, THR, atau Jasa SHU yang merangkum seluruh slip dan mendukung status Draft maupun Final (Terkunci).",
+      "type": "object",
+      "properties": {
+        "periodeBulan": { "type": "string", "maxLength": 7, "pattern": "^[0-9]{4}-[0-9]{2}$" },
+        "jenisBatch": { "type": "string", "enum": ["bulanan", "thr", "shu"] },
+        "periodeMulai": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "periodeSelesai": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "tahunBuku": { "type": "number" },
+        "totalDanaShu": { "type": "number" },
+        "judul": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "jumlahPegawai": { "type": "number" },
+        "slipIds": { "type": "array" },
+        "totalPendapatan": { "type": "number" },
+        "totalPotongan": { "type": "number" },
+        "totalGajiBersih": { "type": "number" },
+        "status": { "type": "string", "enum": ["draft", "menunggu", "disetujui", "ditolak", "dibatalkan"] },
+        "isLocked": { "type": "boolean" },
+        "lockedAt": { "type": "string", "format": "date-time" },
+        "lockedByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lockedByNama": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "approvalRequestId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dibuatOlehUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dibuatOlehNama": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "dibuatOlehJabatan": { "type": "string", "maxLength": 40, "pattern": "^[a-z0-9_]+$" },
+        "catatanPembatalan": { "type": "string", "maxLength": 250 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["periodeBulan", "judul", "jumlahPegawai", "slipIds", "totalPendapatan", "totalPotongan", "totalGajiBersih", "status", "dibuatOlehUid", "dibuatOlehNama", "dibuatOlehJabatan", "createdAt", "updatedAt"]
+    },
+    "PaySlip": {
+      "title": "PaySlip",
+      "description": "Slip gaji, THR, dan Jasa SHU individual bersifat snapshot permanen setelah diterbitkan/dikunci.",
+      "type": "object",
+      "properties": {
+        "runId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "periodeBulan": { "type": "string", "maxLength": 7, "pattern": "^[0-9]{4}-[0-9]{2}$" },
+        "jenisSlip": { "type": "string", "enum": ["bulanan", "thr", "shu"] },
+        "periodeMulai": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "periodeSelesai": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "nomorSkGaji": { "type": "string", "maxLength": 80 },
+        "tanggalEfektifSk": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nama": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "nip": { "type": "string", "maxLength": 40 },
+        "role": { "type": "string", "enum": ["Admin", "Pengawas", "Pengurus", "Pegawai"] },
+        "jabatan": { "type": "string", "maxLength": 80 },
+        "gajiPokok": { "type": "number" },
+        "komponenPendapatan": { "type": "array" },
+        "komponenPotongan": { "type": "array" },
+        "jamLembur": { "type": "number" },
+        "upahLembur": { "type": "number" },
+        "jamLemburKerja": { "type": "number" },
+        "upahLemburKerja": { "type": "number" },
+        "jamLemburLibur": { "type": "number" },
+        "upahLemburLibur": { "type": "number" },
+        "totalHadir": { "type": "number" },
+        "totalTerlambat": { "type": "number" },
+        "totalMenitTerlambat": { "type": "number" },
+        "totalMangkir": { "type": "number" },
+        "totalCuti": { "type": "number" },
+        "totalLupaAbsen": { "type": "number" },
+        "masaKerjaBulan": { "type": "number" },
+        "rasioThr": { "type": "number" },
+        "bobotShuDetail": { "type": "string", "maxLength": 250 },
+        "totalPendapatan": { "type": "number" },
+        "totalPotongan": { "type": "number" },
+        "gajiBersih": { "type": "number" },
+        "status": { "type": "string", "enum": ["draft", "menunggu", "terbit", "ditolak", "dibatalkan"] },
+        "isLocked": { "type": "boolean" },
+        "lockedAt": { "type": "string", "format": "date-time" },
+        "catatan": { "type": "string", "maxLength": 250 },
+        "createdByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["runId", "periodeBulan", "uid", "nama", "nip", "role", "jabatan", "gajiPokok", "komponenPendapatan", "komponenPotongan", "jamLembur", "upahLembur", "totalHadir", "totalTerlambat", "totalCuti", "totalLupaAbsen", "totalPendapatan", "totalPotongan", "gajiBersih", "status", "createdByUid", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Profil kerja pengguna (non-PII) dan peran RBAC serta jabatan kepegawaian."
+    },
+    "/users_private/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Data PII pengguna (email & nomor HP), hanya dapat dibaca pemilik dan Admin."
+    },
+    "/usernames/{username}": {
+      "schema": { "$ref": "#/entities/UsernameMapping" },
+      "description": "Pemetaan unik username huruf kecil ke UID pengguna."
+    },
+    "/user_invites/{inviteId}": {
+      "schema": { "$ref": "#/entities/UserInvite" },
+      "description": "Daftar undangan/penugasan role pegawai oleh Admin sebelum login pertama."
+    },
+    "/lokasi/{lokasiId}": {
+      "schema": { "$ref": "#/entities/LokasiKantor" },
+      "description": "Konfigurasi titik koordinat kantor dan radius geofence."
+    },
+    "/jam_kerja/{jamId}": {
+      "schema": { "$ref": "#/entities/JamKerjaConfig" },
+      "description": "Konfigurasi jadwal jam masuk, pulang, toleransi keterlambatan, dan jadwal per hari."
+    },
+    "/employeeScheduleExceptions/{exceptionId}": {
+      "schema": { "$ref": "#/entities/EmployeeScheduleException" },
+      "description": "Jadwal kerja khusus dan pengecualian lembur per pegawai pada periode/hari tertentu."
+    },
+    "/absensi/{absensiId}": {
+      "schema": { "$ref": "#/entities/AbsensiRecord" },
+      "description": "Catatan presensi harian dengan ID deterministik {uid}_{dayKey}_{type}."
+    },
+    "/absensi_fotos/{absensiId}": {
+      "schema": { "$ref": "#/entities/AbsensiFoto" },
+      "description": "Thumbnail selfie presensi ber-watermark terpisah untuk efisiensi kuota pembacaan."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Catatan audit aktivitas sistem."
+    },
+    "/config/{configId}": {
+      "schema": { "$ref": "#/entities/SystemConfigDoc" },
+      "description": "Konfigurasi modular sistem kepegawaian (feature flags, jabatan, kebijakan cuti, komponen gaji, dll)."
+    },
+    "/holidays/{holidayId}": {
+      "schema": { "$ref": "#/entities/Holiday" },
+      "description": "Daftar hari libur nasional, cuti bersama, dan hari raya adat Bali."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Notifikasi dalam aplikasi milik masing-masing pengguna."
+    },
+    "/delegations/{delegationId}": {
+      "schema": { "$ref": "#/entities/Delegation" },
+      "description": "Catatan delegasi wewenang slot persetujuan (dibuat oleh Ketua atau Admin)."
+    },
+    "/approval_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/ApprovalRequest" },
+      "description": "Dokumen pengajuan dan pelacakan persetujuan multi-slot generik."
+    },
+    "/leaveTypes/{typeId}": {
+      "schema": { "$ref": "#/entities/LeaveType" },
+      "description": "Jenis cuti yang dapat diajukan pegawai dan pengurus."
+    },
+    "/leaveBalances/{balanceId}": {
+      "schema": { "$ref": "#/entities/LeaveBalance" },
+      "description": "Saldo cuti pegawai per siklus ({uid}_{siklusKey})."
+    },
+    "/leaves/{leaveId}": {
+      "schema": { "$ref": "#/entities/LeaveRequest" },
+      "description": "Daftar pengajuan cuti pegawai/pengurus."
+    },
+    "/missedAttendanceRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/MissedAttendanceRequest" },
+      "description": "Daftar pengajuan koreksi lupa absen masuk/pulang pegawai dan pengurus."
+    },
+    "/overtimeRequests/{overtimeId}": {
+      "schema": { "$ref": "#/entities/OvertimeRequest" },
+      "description": "Daftar pengajuan lembur pegawai/pengurus beserta estimasi upah dan status persetujuan."
+    },
+    "/skDocuments/{skId}": {
+      "schema": { "$ref": "#/entities/SkDocument" },
+      "description": "Arsip berkas Surat Keputusan (SK) pegawai, pengurus, dan pengawas beserta kontrol akses sensitif."
+    },
+    "/employeeSalaries/{uid}": {
+      "schema": { "$ref": "#/entities/EmployeeSalary" },
+      "description": "Master komposisi gaji pokok, tunjangan, dan potongan tetap per pegawai/pengurus."
+    },
+    "/payrollRuns/{runId}": {
+      "schema": { "$ref": "#/entities/PayrollRun" },
+      "description": "Batch penggajian bulanan beserta tautan persetujuan Bendahara + Ketua + Mengetahui Pengawas."
+    },
+    "/paySlips/{slipId}": {
+      "schema": { "$ref": "#/entities/PaySlip" },
+      "description": "Slip gaji individual pegawai dan pengurus; pegawai hanya dapat membaca slip sendiri berstatus terbit."
+    }
+  }
+}
