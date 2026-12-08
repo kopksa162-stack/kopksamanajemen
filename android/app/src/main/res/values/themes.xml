@@ -1,0 +1,17 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Tema Dasar KSA Presensi -->
+    <style name="Theme.KSAPresensi" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Status Bar & Navigation Bar KSA Navy -->
+        <item name="colorPrimary">@color/ksa_primary</item>
+        <item name="colorPrimaryVariant">@color/ksa_primary_dark</item>
+        <item name="colorOnPrimary">@color/ksa_card</item>
+        <item name="colorSecondary">@color/ksa_secondary</item>
+        <item name="colorSecondaryVariant">@color/ksa_secondary</item>
+        <item name="colorOnSecondary">@color/ksa_card</item>
+
+        <item name="android:statusBarColor">@color/ksa_primary_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/ksa_card</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

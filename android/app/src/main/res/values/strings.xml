@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">KSA Presensi</string>
+    <string name="org_name">Koperasi Karya Sedana Artha</string>
+    <string name="security_blocked_title">Akses Ditangguhkan</string>
+    <string name="security_blocked_dev_options">Opsi Pengembang (Developer Options) atau USB Debugging terdeteksi aktif pada perangkat Anda. Demi menjaga integritas data presensi koperasi, harap nonaktifkan Opsi Pengembang di Pengaturan Sistem Android Anda.</string>
+    <string name="security_blocked_fake_gps">Aplikasi Lokasi Palsu (Fake GPS / Mock Provider) terdeteksi. Harap copot atau nonaktifkan aplikasi Fake GPS untuk melanjutkan.</string>
+    <string name="btn_open_settings">Buka Pengaturan</string>
+    <string name="btn_recheck">Periksa Ulang Keamanan</string>
+    <string name="error_location_permission">Izin lokasi presisi (GPS) wajib diberikan untuk memverifikasi geofence kantor koperasi.</string>
+    <string name="error_camera_permission">Izin kamera depan wajib diberikan untuk foto selfie presensi.</string>
+</resources>

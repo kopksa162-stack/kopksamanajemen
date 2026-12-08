@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Palet Warna Identitas Koperasi Karya Sedana Artha -->
+    <color name="ksa_primary">#0F2B5C</color>        <!-- Biru Tua Utama -->
+    <color name="ksa_primary_dark">#091D40</color>   <!-- Biru Gelap Status Bar -->
+    <color name="ksa_secondary">#16A34A</color>      <!-- Hijau Sukses -->
+    <color name="ksa_accent">#EAB308</color>         <!-- Kuning Emas Aksen -->
+    <color name="ksa_danger">#DC2626</color>         <!-- Merah Peringatan -->
+    <color name="ksa_bg">#F8FAFC</color>             <!-- Background Abu Lembut -->
+    <color name="ksa_card">#FFFFFF</color>           <!-- Putih Kartu -->
+    <color name="ksa_text">#0F172A</color>           <!-- Hitam Teks Slate 900 -->
+    <color name="ksa_muted">#64748B</color>          <!-- Abu Muted -->
+</resources>
